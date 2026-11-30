@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeatNote License — NeatNote</title>
+    <meta name="description" content="The license for NeatNote 1.5 and later: what you may and may not do with the app.">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+    <link rel="icon" href="/Images/icon-192.png?v=2" type="image/png" sizes="192x192">
+    <link rel="icon" href="Images/icon.svg?v=2" type="image/svg+xml">
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <script>try{if(localStorage.getItem('nn-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('nn-bar')==='1.5.0')document.documentElement.classList.add('nobar')}catch(e){}</script>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f3eee3; --bg-card: #fbf8f1; --bg-raised: #fbf8f1; --bg-card-hover: #fbf8f1; --cream: #231f1a; --text: #231f1a;
+            --text-secondary: #6b6257; --text-muted: #6b6257;
+            --accent: #231f1a; --accent-light: #2f47c2; --accent-dim: rgba(240,165,42,.14); --accent-glow: rgba(240,165,42,.25); --accent-mid: rgba(240,165,42,.3);
+            --green: #2c7a4b; --red: #b4442f;
+            --border: #d9cfbd; --border-light: #d9cfbd;
+            --r-sm: 8px; --r-md: 10px; --r-lg: 12px; --r-full: 9px;
+            --serif: 'Lora', Georgia, serif; --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+        html[data-theme=dark] {
+            --bg: #1b1720; --bg-card: #2c2837; --bg-raised: #2c2837; --bg-card-hover: #2c2837; --cream: #f5f2f5; --text: #f5f2f5;
+            --text-secondary: #a49cb3; --text-muted: #a49cb3; --accent: #f0a52a; --accent-light: #9db0ff;
+            --green: #6fd39a; --red: #f08a76; --border: #413a50; --border-light: #413a50;
+        }
+        body { background-image: radial-gradient(rgba(128,120,100,.14) 1px, transparent 1px); background-size: 22px 22px; }
+        html[data-theme=dark] .btn-primary, html[data-theme=dark] .nav-buy { color: #1a1305 !important; }
+        html { -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; }
+        body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; overflow-x: clip; }
+        a { color: var(--accent-light); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; border-radius: 4px; }
+
+        .top-nav { display: flex; align-items: center; justify-content: space-between; max-width: 800px; margin: 0 auto; padding: 24px; }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: var(--cream); text-decoration: none; }
+        .logo:hover { text-decoration: none; }
+        .logo img { height: 28px; width: 28px; }
+        .logo i { font-style: normal; color: var(--accent); }
+
+        .doc { max-width: 800px; margin: 24px auto 80px; padding: 0 24px; }
+        .doc-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 56px; }
+        h1 { font-family: var(--serif); font-size: 36px; font-weight: 800; color: var(--cream); letter-spacing: -.02em; margin-bottom: 6px; }
+        .effective { font-size: 13px; color: var(--text-muted); margin-bottom: 36px; }
+        h2 { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--cream); margin: 36px 0 12px; }
+        p, li { font-size: 15px; color: var(--text-secondary); margin-bottom: 14px; }
+        ul { padding-left: 22px; margin-bottom: 14px; }
+        li { margin-bottom: 8px; }
+        .tldr { background: var(--accent-dim); border: 1px solid rgba(93,123,245,.22); border-radius: 14px; padding: 20px 24px; margin-bottom: 36px; }
+        .tldr strong { color: var(--accent-light); display: block; margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; }
+        .tldr p { margin: 0; color: var(--text); }
+        [hidden] { display: none !important; }
+        .vbar { background: #ecd9a6; color: #5a4514; font-size: 12.5px; line-height: 1.35; border-bottom: 1px solid var(--border); }
+        html[data-theme=dark] .vbar { background: #f0a52a; color: #1a1305; }
+        .vbar-in { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 32px; padding: 5px 40px; position: relative; }
+        .vbar-txt { white-space: nowrap; }
+        .vbar a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+        .vbar-x { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: inherit; background: none; border: none; cursor: pointer; }
+        .vbar-x:hover { background: rgba(0,0,0,.08); } .vbar-x svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+        html.nobar .vbar { display: none; }
+        @media (max-width: 820px) { .vbar { font-size: 11.5px; } .vbar-in { gap: 6px; padding: 4px 10px; } .vbar-x { position: static; transform: none; width: 22px; height: 22px; flex: none; margin-left: 2px; } }
+        @media (max-width: 350px) { .vbar { font-size: 10px; } .vbar-in { gap: 4px; padding: 4px 6px; } }
+        @media (max-width: 600px) { .doc-card { padding: 36px 24px; } h1 { font-size: 28px; } }
+        @media (min-width:1800px) and (max-resolution:1.5dppx){body{zoom:1.25}} @media (min-width:2050px) and (max-resolution:1.5dppx){body{zoom:1.42}}
+@media (min-width:2200px){body{zoom:1.42}} @media (min-width:2400px){body{zoom:1.62}} @media (min-width:3000px){body{zoom:1.95}} @media (min-width:3600px){body{zoom:2.3}}
+    </style>
+</head>
+<body>
+<div class="vbar"><div class="vbar-in"><span class="vbar-txt">NeatNote 1.5: free for up to 5 notes.</span><a href="changelog.html#v1.5.0">See what's new &rarr;</a><button class="vbar-x" id="vbarX" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+
+<nav class="top-nav">
+    <a href="/" class="logo"><img src="Images/icon-192.png?v=2" alt="" width="28" height="28">NeatNote</a>
+    <a href="/" style="font-size:14px;color:var(--text-secondary)">&larr; Back to NeatNote</a>
+</nav>
+
+<main class="doc">
+    <div class="doc-card">
+
+        <h1>NeatNote License</h1>
+        <p class="effective">For NeatNote 1.5 and later · Effective November 30, 2026</p>
+
+        <div class="tldr">
+            <strong>The short version</strong>
+            <p>Use NeatNote on your own computers, free for up to 5 notes or without limits with Premium. Don't resell it, share copies, or get around its limits. Your notes are always yours.</p>
+        </div>
+
+        <h2>1. Your license</h2>
+        <p>NeatNote is licensed to you, not sold. We grant you a personal, non-exclusive, non-transferable license to install and use NeatNote on computers you own or control:</p>
+        <ul>
+            <li><strong style="color:var(--cream)">Free version:</strong> with every feature, up to 5 notes.</li>
+            <li><strong style="color:var(--cream)">Premium:</strong> without the note limit, on up to 5 computers activated from your NeatNote account.</li>
+        </ul>
+
+        <h2>2. What you may not do</h2>
+        <ul>
+            <li>Sell, rent, share or redistribute NeatNote or its installers. Download them from theneatnote.com or NeatNote's official store listings.</li>
+            <li>Remove, disable or get around the note limit, the license check or activation, or share a license with someone else.</li>
+            <li>Reverse engineer, decompile or modify the app, except where the law allows it regardless of this license.</li>
+            <li>Use NeatNote to break any law.</li>
+        </ul>
+
+        <h2>3. Your notes</h2>
+        <p>Everything you write in NeatNote belongs to you. Your notes are ordinary files on your computer, and this license gives us no rights to them.</p>
+
+        <h2>4. Activation and offline use</h2>
+        <p>Premium is activated per computer, in your browser, and stays active offline after that. You can remove a computer from your account at any time to free its slot. A refund ends Premium on your account, as described in the <a href="terms.html">Terms of Service</a>.</p>
+
+        <h2>5. Other software inside NeatNote</h2>
+        <p>NeatNote includes open-source components, such as Electron, the Quill editor, fonts under the SIL Open Font License, and spell-check dictionaries. Each is covered by its own license, which ships with the app. Nothing in this license limits your rights under those licenses.</p>
+
+        <h2>6. Earlier versions</h2>
+        <p>NeatNote 1.4 and earlier were released under the open-source MIT license. Those versions stay under that license. This license covers version 1.5 and later.</p>
+
+        <h2>7. Ownership</h2>
+        <p>We keep all rights to NeatNote not expressly granted here, including its name, icon and code.</p>
+
+        <h2>8. Ending this license</h2>
+        <p>This license ends automatically if you break it. You can end it at any time by uninstalling NeatNote. Your notes stay on your computer either way.</p>
+
+        <h2>9. No warranty, limited liability</h2>
+        <p>NeatNote is provided "as is," without warranties of any kind, and our liability is limited to the amount you paid for it. The full wording is in sections 7 and 8 of the <a href="terms.html">Terms of Service</a>, which also apply to this license.</p>
+
+        <h2>10. Governing law</h2>
+        <p>This license is governed by the laws of the State of Arkansas, United States, without regard to conflict-of-law principles. Nothing in it limits any consumer rights you have where you live.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about this license? Email <a href="mailto:support@theneatnote.com">support@theneatnote.com</a>.</p>
+    </div>
+</main>
+
+<script>document.getElementById('vbarX').addEventListener('click',function(){document.documentElement.classList.add('nobar');try{localStorage.setItem('nn-bar','1.5.0')}catch(e){}});</script>
+<script data-goatcounter="https://neatnote.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

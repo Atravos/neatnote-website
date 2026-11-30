@@ -166,35 +166,52 @@
     </div>
 
     <h1>Thank you!</h1>
-    <p class="subtitle">Your purchase is complete — and it directly funds NeatNote's development. Download for your platform below; your license covers Windows, macOS and Linux.</p>
+    <p class="subtitle">Thanks for buying NeatNote. It directly funds its development. Download it for your computer below; Premium covers Windows, macOS and Linux.</p>
 
-    <div class="downloads-label">Download NeatNote 1.4</div>
+    <div class="downloads-label" id="dlLabel">Download the latest NeatNote</div>
 
     <div class="download-buttons">
-        <a href="https://github.com/Atravos/neatnote/releases/download/v1.4.0/NeatNote-Setup-1.4.0.exe" class="dl-btn windows">
+        <a href="https://github.com/Atravos/neatnote/releases/latest" class="dl-btn windows" data-file="windows">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
             Download for Windows
         </a>
-        <a href="https://github.com/Atravos/neatnote/releases/download/v1.4.0/NeatNote-1.4.0-arm64.dmg" class="dl-btn mac">
+        <a href="https://github.com/Atravos/neatnote/releases/latest" class="dl-btn mac" data-file="mac">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            <span>Download for macOS <span class="dl-sub">&middot; Apple Silicon (M1 and later)</span></span>
+            <span>Download for macOS <span class="dl-sub">&middot; Apple Silicon and Intel</span></span>
         </a>
     </div>
-    <p class="dl-alt">On an older Intel Mac? <a href="https://github.com/Atravos/neatnote/releases/download/v1.4.0/NeatNote-1.4.0-x64.dmg">Download the Intel version</a>.<br>On Linux? Download the <a href="https://github.com/Atravos/neatnote/releases/download/v1.4.0/NeatNote-1.4.0-x86_64.AppImage">AppImage</a> (most distributions) or the <a href="https://github.com/Atravos/neatnote/releases/download/v1.4.0/NeatNote-1.4.0-amd64.deb">.deb</a> (Ubuntu, Debian, Mint).</p>
+    <p class="dl-alt">On Linux? Download the <a href="https://github.com/Atravos/neatnote/releases/latest" data-file="linux">AppImage</a> (most distributions) or the <a href="https://github.com/Atravos/neatnote/releases/latest" data-file="deb">.deb</a> (Ubuntu, Debian, Mint).</p>
 
     <div class="first-run">
-        <strong>Opening NeatNote for the first time</strong>
-        <p>Your computer may warn you because NeatNote comes from an independent developer rather than a registered publisher. This only happens once.</p>
-        <p><em>Windows:</em> click &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;.</p>
-        <p><em>macOS:</em> if NeatNote is already open, quit it first (&#8984;Q). Then drag NeatNote to Applications and open it. When the warning appears, click &ldquo;Done&rdquo;. Then go to System Settings &rarr; Privacy &amp; Security, scroll down to Security, and under &ldquo;Allow applications from&rdquo; click &ldquo;Open Anyway&rdquo;.</p>
+        <strong>Turn on Premium</strong>
+        <p>Open NeatNote and click <em>Activate&hellip;</em> (in Settings &rarr; NeatNote Premium), then approve the computer in your browser. Sign in with the email you bought NeatNote with.</p>
+        <p><em>Bought before 1.5?</em> Any computer that already ran NeatNote stays unlimited after you update. There's nothing to do. On a new computer, use Activate&hellip; with your purchase email.</p>
+    </div>
+
+    <div class="first-run">
+        <strong>Installing</strong>
+        <p><em>Windows:</em> Windows may warn you the first time, because the installer isn't code-signed yet. Click &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;.</p>
+        <p><em>macOS:</em> if NeatNote is already open, quit it first (&#8984;Q). Then drag NeatNote into Applications.</p>
         <p><em>Linux:</em> mark the AppImage as executable first (right-click &rarr; Properties &rarr; Permissions, or <code>chmod +x</code>), then open it. The .deb installs like any other package.</p>
     </div>
 
-    <p class="note">All downloads are included with your purchase. You can return to this page anytime — a copy of the download links has also been sent to your email. Already have NeatNote? Install 1.4 over it; your notes and settings carry over.<br><br>Not happy with your purchase? Refunds are no-questions-asked for 14 days — just email <a href="mailto:support@theneatnote.com">support@theneatnote.com</a>.</p>
+    <p class="note">You can come back to this page anytime; the link is also in your receipt email. Updating? Install the new version over the old one. Your notes and settings carry over.<br><br>Not happy with your purchase? Refunds are no-questions-asked for 14 days. Just email <a href="mailto:support@theneatnote.com">support@theneatnote.com</a>.</p>
 
     <a href="/" class="back-link">&larr; Back to NeatNote</a>
 </div>
 
+<script>
+(function(){
+    // Latest version and direct links from the account server; GitHub's latest release page if it can't be reached
+    var ctl='AbortController' in window?new AbortController():null; if(ctl) setTimeout(function(){ ctl.abort(); }, 5000);
+    fetch('https://api.theneatnote.com/version',{credentials:'omit',signal:ctl?ctl.signal:undefined}).then(function(r){ return r.ok?r.json():null; }).then(function(v){
+        if(!v||!v.downloads) return;
+        var d=v.downloads, files={windows:d.windows, mac:d.mac_universal, linux:d.linux_appimage, deb:d.linux_deb};
+        document.getElementById('dlLabel').textContent='Download NeatNote '+v.version;
+        document.querySelectorAll('[data-file]').forEach(function(a){ var f=files[a.getAttribute('data-file')]; if(f&&f.url) a.href=f.url; });
+    }).catch(function(){});
+})();
+</script>
 <script data-goatcounter="https://neatnote.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
