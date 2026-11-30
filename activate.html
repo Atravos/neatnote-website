@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approve this computer · NeatNote</title>
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="same-origin">
+    <meta name="theme-color" content="#f3eee3">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+    <link rel="icon" href="/Images/icon-192.png?v=2" type="image/png" sizes="192x192">
+    <link rel="icon" href="Images/icon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="Images/apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <script>try{if(localStorage.getItem('nn-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+    <style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--blue:#3550d6;--amber:#f0a52a;
+ --bg:#f3eee3;--card:#fbf8f1;--ink:#231f1a;--soft:#6b6257;--line:#d9cfbd;--tab:#ecd9a6;--tabink:#5a4514;--btn:#231f1a;--btnink:#fbf8f1;--note:#fff3b0;--noteink:#3a2f05;--link:#2f47c2;--mark:rgba(240,165,42,.45);--dot:rgba(35,31,26,.09);--good:#2c7a4b;--bad:#b4442f;
+ --head:'Lora',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--hand:'Caveat','Segoe Script',cursive;--h1:42px;--h2:26px;--hls:-.02em}
+html[data-theme=dark]{--bg:#1b1720;--card:#2c2837;--ink:#f5f2f5;--soft:#a49cb3;--line:#413a50;--tab:#f0a52a;--tabink:#1a1305;--btn:#f0a52a;--btnink:#1a1305;--note:#f0a52a;--noteink:#1a1305;--link:#9db0ff;--mark:rgba(240,165,42,.4);--dot:rgba(255,255,255,.05);--good:#6fd39a;--bad:#f08a76}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+h1{font-family:var(--head);font-size:26px;line-height:1.25;letter-spacing:-.01em}
+.st{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soft{color:var(--soft)}.small{font-size:12.5px;color:var(--soft)}
+.ln{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;box-shadow:3px 3px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn svg{width:17px;height:17px;fill:currentColor;flex:none}.btn svg.st{fill:none}
+.btn.primary{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.stack>*+*{margin-top:10px}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0;font:700 10.5px var(--mono);letter-spacing:.1em;color:var(--soft)}.or::before,.or::after{content:'';flex:1;border-top:1px dashed var(--line)}
+input[type=email]{width:100%;padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px var(--sans)}
+input[type=email]:focus{outline:2px solid var(--link);outline-offset:1px}
+.msg{font-size:13px;margin-top:10px;color:var(--bad)}
+.note-box{padding:12px 14px;border-left:3px solid var(--amber);background:var(--bg);border-radius:0 8px 8px 0;font-size:13.5px;color:var(--soft)}.note-box b{color:var(--ink)}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.left{position:relative;background:var(--card);border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:70px 28px 40px}
+.back{position:absolute;left:24px;top:20px;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--soft)}.back svg{width:15px;height:15px}.back:hover{color:var(--ink)}
+.box{width:100%;max-width:340px}
+.logo{display:block;width:52px;height:52px;margin:0 auto 14px}
+.box h1{text-align:center}.box .lead{text-align:center;color:var(--soft);margin:6px 0 22px;font-size:14px}
+.foot-links{text-align:center;margin-top:22px;font-size:13px;color:var(--soft)}.foot-links p+p{margin-top:6px}.foot-links a{color:var(--ink);font-weight:700}
+.right{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:40px}
+.tipnote{position:relative;width:340px;min-height:220px;background:var(--note);color:var(--noteink);padding:18px 22px 16px;box-shadow:4px 6px 0 rgba(0,0,0,.16);transform:rotate(-2deg);display:flex;flex-direction:column}
+.tipnote::before{content:'';position:absolute;left:50%;top:-12px;width:90px;height:24px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.45);border:1px solid rgba(0,0,0,.06)}
+html[data-theme=dark] .tipnote::before{background:rgba(255,255,255,.25)}
+.tiphead{font:700 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.tiptext{font:700 27px/1.25 var(--hand);margin-top:10px;flex:1}
+.dots{display:flex;gap:6px;margin-top:14px}.dots button{width:22px;height:22px;border-radius:50%;font:700 10px var(--mono);color:var(--noteink);border:1px solid rgba(0,0,0,.18)}
+.dots button[aria-current=true]{background:var(--noteink);color:var(--note)}
+.minnote{position:absolute;width:120px;height:104px;background:var(--card);border:1px solid var(--line);box-shadow:3px 4px 0 var(--line);transform:rotate(6deg);padding:14px 12px}
+.minnote i{display:block;height:7px;margin:7px 0 0 18px;border-radius:4px;background:var(--line);position:relative}.minnote i::before{content:'';position:absolute;left:-18px;top:-3px;width:11px;height:11px;border:2px solid var(--soft);border-radius:3px}
+.mn1{left:calc(50% - 250px);top:calc(50% - 190px)}
+@media (max-width:820px){.split{grid-template-columns:1fr}.right{display:none}.left{border-right:none;align-items:flex-start;padding:76px 18px 40px}.back{left:16px}}
+
+.pcs{list-style:none;margin:14px 0 4px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pcs li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-top:1px dashed var(--line);font-size:14px}.pcs li:first-child{border-top:none}
+.pcs button{font-size:13px;font-weight:700;color:var(--bad)}
+.who{text-align:center;font-size:13px;color:var(--soft);margin-top:14px}.who b{color:var(--ink)}
+.done{width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good);display:flex;align-items:center;justify-content:center}.done svg{width:24px;height:24px}
+
+/* Big monitors: scale the whole page so the column fills more of the screen and stays readable */
+@media (min-width:1800px) and (max-resolution:1.5dppx){body{zoom:1.25}}
+@media (min-width:2050px) and (max-resolution:1.5dppx){body{zoom:1.42}}
+@media (min-width:2200px){body{zoom:1.42}}
+@media (min-width:2400px){body{zoom:1.62}}
+@media (min-width:3000px){body{zoom:1.95}}
+@media (min-width:3600px){body{zoom:2.3}}
+@media (max-width:350px){.vbar{font-size:10px}.vbar-in{gap:4px;padding:4px 6px}}
+
+    </style>
+</head>
+<body>
+<div class="split">
+<main class="left">
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" class="st"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to NeatNote</a>
+    <div class="box">
+        <img class="logo" src="Images/icon-192.png?v=2" alt="" width="52" height="52" id="logo">
+        <div class="done" id="doneIco" hidden><svg viewBox="0 0 24 24" class="st" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h1 id="title">Approve this computer</h1>
+        <p class="lead" id="status" aria-live="polite">Checking…</p>
+        <div id="signin" hidden><div class="stack">
+            <a class="btn" id="google" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>Continue with Google</a>
+            <a class="btn" id="github" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Continue with GitHub</a>
+        </div>
+        <div class="or">or</div>
+        <form id="emailForm" class="stack" novalidate>
+            <label for="email" class="small" style="display:block">Email</label>
+            <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <button class="btn primary" type="submit" id="sendBtn"><svg viewBox="0 0 24 24" aria-hidden="true" class="st"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>Send sign-in link</button>
+            <p class="msg" id="emailMsg" role="alert" hidden></p>
+        </form>
+        <div id="sent" hidden>
+            <div class="note-box"><b>Check your email.</b> We sent a sign-in link to <b id="sentTo"></b>. It works once and expires in 15 minutes.</div>
+            <p class="small" style="margin-top:12px">No email? Check your spam folder, or <button type="button" class="ln" id="again">use a different email</button>.</p>
+        </div></div>
+        <div id="buy" hidden><button class="btn primary" type="button" id="premium">Get Premium · $9.99</button><p class="small" style="text-align:center;margin-top:10px">One-time payment. You come back here to approve the computer.</p></div>
+        <div id="approveBox" hidden><button class="btn primary" type="button" id="approve">Approve this computer</button></div>
+        <div id="computers" hidden><ul class="pcs" id="pcList"></ul><p class="small">Removing a computer frees its slot.</p></div>
+        <p class="msg" id="err" role="alert" hidden></p>
+        <p class="who" id="whoBox" hidden>Signed in as <b id="who"></b> · <button type="button" class="ln" id="signout">Not you? Sign out</button></p>
+    </div>
+</main>
+<div class="right" aria-hidden="false">
+    <div class="minnote mn1" aria-hidden="true"><i></i><i style="width:60%"></i><i style="width:75%"></i></div>
+    <div class="tipnote" role="region" aria-label="Did you know?">
+        <div class="tiphead">Did you know?</div>
+        <p class="tiptext" id="tipText" aria-live="polite"></p>
+        <div class="dots" id="tipDots"></div>
+    </div>
+</div>
+</div>
+<script>
+(function(){
+    var API='https://api.theneatnote.com';
+    function api(path, opts){ opts=opts||{}; opts.credentials='include'; if(opts.body){ opts.method=opts.method||'POST'; opts.headers={'Content-Type':'application/json'}; opts.body=JSON.stringify(opts.body); }
+        return fetch(API+path, opts).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ d._status=r.status; d._ok=r.ok; return d; }); }); }
+    function me(){ return api('/me').then(function(d){ return d.signedIn ? d : {signedIn:false}; }); }
+    function $(id){ return document.getElementById(id); }
+    function offline(el){ el.textContent="Can't reach NeatNote's server right now. Please try again in a minute."; el.hidden=false; }
+
+    // Sign in with Google, GitHub or an email link, then come back to `next`
+    function wireSignin(nextAbs){
+        $('google').href=API+'/auth/google?next='+encodeURIComponent(nextAbs);
+        $('github').href=API+'/auth/github?next='+encodeURIComponent(nextAbs);
+        var form=$('emailForm'), msg=$('emailMsg'), btn=$('sendBtn');
+        form.addEventListener('submit', function(e){
+            e.preventDefault(); msg.hidden=true;
+            var email=$('email').value.trim();
+            if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.textContent='Enter a valid email address.'; msg.hidden=false; return; }
+            btn.disabled=true;
+            api('/auth/email',{body:{email:email,next:nextAbs}}).then(function(d){
+                btn.disabled=false;
+                if(d._ok){ $('sentTo').textContent=email; form.hidden=true; $('sent').hidden=false; }
+                else { msg.textContent=d.message||'Something went wrong. Please try again.'; msg.hidden=false; }
+            }).catch(function(){ btn.disabled=false; offline(msg); });
+        });
+        $('again').addEventListener('click', function(){ $('sent').hidden=true; form.hidden=false; $('email').focus(); });
+    }
+
+    // "Did you know?" note
+    var TIPS=["Premium is a one-time purchase. No subscription, ever.",
+              "Your notes never leave your computer. NeatNote works fully offline.",
+              "Premium covers up to 5 of your computers, on Windows, macOS and Linux.",
+              "An account is only needed to buy and activate Premium. The app works without one.",
+              "Keep your notes folder in iCloud Drive, Dropbox, OneDrive or Google Drive to use them on all your computers."];
+    var tipI=0, tipT=null, tipText=document.getElementById('tipText'), dots=document.getElementById('tipDots');
+    TIPS.forEach(function(_,i){ var b=document.createElement('button'); b.type='button'; b.textContent=String(i+1); b.setAttribute('aria-label','Tip '+(i+1)); b.addEventListener('click',function(){ showTip(i); }); dots.appendChild(b); });
+    function showTip(i){ tipI=i; tipText.textContent=TIPS[i]; [].forEach.call(dots.children,function(b,k){ b.setAttribute('aria-current', String(k===i)); }); clearTimeout(tipT); tipT=setTimeout(function(){ showTip((tipI+1)%TIPS.length); }, 7000); }
+    showTip(0);
+
+    var qs=new URLSearchParams(location.search), code=qs.get('code')||'', paid=qs.get('checkout')==='success';
+    var here=location.origin+location.pathname+'?code='+encodeURIComponent(code), device='this computer';
+    var parts=['signin','buy','approveBox','computers','whoBox'];
+    function show(){ var on=[].slice.call(arguments); parts.forEach(function(p){ $(p).hidden=on.indexOf(p)<0; }); $('err').hidden=true; }
+    function say(t){ $('status').textContent=t; }
+    function title(t){ $('title').textContent=t; }
+    function finished(t, s){ show(); title(t); say(s); }
+    wireSignin(here);
+
+    function load(tries){
+        tries=tries||0;
+        if(!/^[A-Za-z0-9_-]{4,64}$/.test(code)) return finished("This link isn't valid", "Click Activate… in NeatNote again to get a new one.");
+        api('/activate/info?code='+encodeURIComponent(code)).then(function(i){
+            if(!i._ok) return finished("This link isn't valid", "Click Activate… in NeatNote again to get a new one.");
+            device=i.device_name||device; title('Approve '+device+'?');
+            if(i.status==='approved') return done();
+            if(i.status==='expired') return finished('This request has expired', 'Click Activate… in NeatNote again. Requests last 10 minutes.');
+            return me().then(function(m){
+                if(!m.signedIn){ show('signin'); return say('Sign in with the email you bought NeatNote with.'); }
+                $('who').textContent=m.email;
+                if(!m.premium){
+                    if(paid && tries<10){ show('whoBox'); say('Payment received. Waiting for Stripe to confirm…'); return setTimeout(function(){ load(tries+1); }, 2000); }
+                    show('buy','whoBox'); return say(paid ? "Stripe hasn't confirmed the payment yet. Refresh this page in a minute." : m.email+" doesn't have Premium yet.");
+                }
+                show('approveBox','whoBox'); say('This lets NeatNote on '+device+' use Premium.');
+            });
+        }).catch(function(){ show(); offline($('err')); say(''); });
+    }
+    function done(){ $('logo').hidden=true; $('doneIco').hidden=false; finished(device+' is activated', 'Go back to NeatNote. It unlocks within a few seconds.'); }
+    function approve(){
+        $('approve').disabled=true;
+        api('/activate/approve',{body:{code:code}}).then(function(d){
+            $('approve').disabled=false;
+            if(d._ok) return done();
+            if(d.error==='too_many_computers') return listComputers(d.message, d.computers||[]);
+            if(d.error==='expired') return finished('This request has expired', 'Click Activate… in NeatNote again. Requests last 10 minutes.');
+            if(d.error==='signed_out'||d.error==='not_premium') return load();
+            $('err').textContent=d.message||'Something went wrong. Please try again.'; $('err').hidden=false;
+        }).catch(function(){ $('approve').disabled=false; offline($('err')); });
+    }
+    function listComputers(message, list){
+        show('computers','whoBox'); say(message);
+        var ul=$('pcList'); ul.textContent='';
+        list.forEach(function(pc){
+            var li=document.createElement('li'), n=document.createElement('span'), b=document.createElement('button');
+            n.textContent=pc.name; b.type='button'; b.textContent='Remove';
+            b.addEventListener('click', function(){ b.disabled=true; api('/computers/'+encodeURIComponent(pc.id),{method:'DELETE'}).then(approve).catch(function(){ b.disabled=false; offline($('err')); }); });
+            li.appendChild(n); li.appendChild(b); ul.appendChild(li);
+        });
+    }
+    $('approve').addEventListener('click', approve);
+    $('premium').addEventListener('click', function(){
+        $('premium').disabled=true; say('Opening checkout…');
+        api('/checkout',{body:{next:here}}).then(function(d){
+            if(d._ok&&d.url) return location.assign(d.url);
+            $('premium').disabled=false; if(d.error==='already_premium') return load();
+            $('err').textContent=d.message||"Couldn't start checkout. Please try again."; $('err').hidden=false;
+        }).catch(function(){ $('premium').disabled=false; offline($('err')); });
+    });
+    $('signout').addEventListener('click', function(){ api('/auth/signout',{body:{}}).then(function(){ load(); }); });
+    load();
+})();
+</script>
+<script data-goatcounter="https://neatnote.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
