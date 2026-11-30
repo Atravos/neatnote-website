@@ -163,6 +163,9 @@ input[type=email]:focus{outline:2px solid var(--link);outline-offset:1px}
                 $('thanks').hidden=false;
                 if(!m.premium && tries<10){ $('thanksTitle').textContent='Payment received. Waiting for Stripe to confirm…'; render(m); return setTimeout(function(){ start(tries+1); }, 2000); }
                 $('thanksTitle').textContent=m.premium ? 'Thank you! You have Premium.' : "Stripe hasn't confirmed the payment yet. Refresh this page in a minute.";
+                // Settled: later visits and refreshes show the plain account page
+                // (Free after a refund), not this purchase message again
+                history.replaceState(null,'',self); paid=false;
             }
             render(m);
             if(buy && !m.premium && !paid){ history.replaceState(null,'',self); buy=false; $('emailLine').append(' · opening checkout…'); checkout(); }
