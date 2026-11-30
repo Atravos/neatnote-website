@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — NeatNote</title>
-    <meta name="description" content="NeatNote's privacy policy. Your notes stay on your device — the app collects nothing.">
+    <meta name="description" content="NeatNote's privacy policy. Your notes stay on your computer and are never uploaded. An account is only needed to buy and activate Premium.">
     <link rel="icon" href="/favicon.ico?v=2" sizes="any">
     <link rel="icon" href="/Images/icon-192.png?v=2" type="image/png" sizes="192x192">
     <link rel="icon" href="Images/icon.svg?v=2" type="image/svg+xml">
     <link rel="stylesheet" href="fonts/fonts.css">
-    <script>try{if(localStorage.getItem('nn-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+    <script>try{if(localStorage.getItem('nn-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('nn-bar')==='1.5.0')document.documentElement.classList.add('nobar')}catch(e){}</script>
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -51,12 +51,24 @@
         .tldr { background: var(--accent-dim); border: 1px solid rgba(93,123,245,.22); border-radius: 14px; padding: 20px 24px; margin-bottom: 36px; }
         .tldr strong { color: var(--accent-light); display: block; margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; }
         .tldr p { margin: 0; color: var(--text); }
+        [hidden] { display: none !important; }
+        .vbar { background: #ecd9a6; color: #5a4514; font-size: 12.5px; line-height: 1.35; border-bottom: 1px solid var(--border); }
+        html[data-theme=dark] .vbar { background: #f0a52a; color: #1a1305; }
+        .vbar-in { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 32px; padding: 5px 40px; position: relative; }
+        .vbar-txt { white-space: nowrap; }
+        .vbar a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+        .vbar-x { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: inherit; background: none; border: none; cursor: pointer; }
+        .vbar-x:hover { background: rgba(0,0,0,.08); } .vbar-x svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+        html.nobar .vbar { display: none; }
+        @media (max-width: 820px) { .vbar { font-size: 11.5px; } .vbar-in { gap: 6px; padding: 4px 10px; } .vbar-x { position: static; transform: none; width: 22px; height: 22px; flex: none; margin-left: 2px; } }
+        @media (max-width: 350px) { .vbar { font-size: 10px; } .vbar-in { gap: 4px; padding: 4px 6px; } }
         @media (max-width: 600px) { .doc-card { padding: 36px 24px; } h1 { font-size: 28px; } }
         @media (min-width:1800px) and (max-resolution:1.5dppx){body{zoom:1.25}} @media (min-width:2050px) and (max-resolution:1.5dppx){body{zoom:1.42}}
 @media (min-width:2200px){body{zoom:1.42}} @media (min-width:2400px){body{zoom:1.62}} @media (min-width:3000px){body{zoom:1.95}} @media (min-width:3600px){body{zoom:2.3}}
     </style>
 </head>
 <body>
+<div class="vbar"><div class="vbar-in"><span class="vbar-txt">NeatNote 1.5: free for up to 5 notes.</span><a href="changelog.html#v1.5.0">See what's new &rarr;</a><button class="vbar-x" id="vbarX" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 
 <nav class="top-nav">
     <a href="/" class="logo"><img src="Images/icon-192.png?v=2" alt="" width="28" height="28">NeatNote</a>
@@ -65,44 +77,72 @@
 
 <main class="doc">
     <div class="doc-card">
+
         <h1>Privacy Policy</h1>
-        <p class="effective">Effective November 23, 2026</p>
+        <p class="effective">Effective November 30, 2026</p>
 
         <div class="tldr">
             <strong>The short version</strong>
-            <p>The NeatNote app collects nothing. Your notes stay on your device. The only personal data we ever receive is your email address when you buy the app — and we only use it to send you your download links, let you know about NeatNote updates, and respond if you contact us.</p>
+            <p>Your notes stay on your computer, and NeatNote never uploads them. You only need an account to buy and activate Premium. That account holds your email address, how you sign in, your purchase, and the names of the computers you activate. Nothing else.</p>
         </div>
 
         <h2>The NeatNote app</h2>
-        <p>NeatNote is a local-first application. Everything you write is stored on your own device, in files you control.</p>
         <ul>
-            <li><strong style="color:var(--cream)">No accounts.</strong> The app never asks you to sign up or log in.</li>
-            <li><strong style="color:var(--cream)">No cloud storage.</strong> Your notes are never uploaded to our servers — we don't have servers that store notes.</li>
-            <li><strong style="color:var(--cream)">No telemetry or analytics.</strong> The app does not track how you use it, and it does not send usage data, crash reports, or any other information back to us.</li>
-            <li><strong style="color:var(--cream)">No connections unless you allow them.</strong> The first time it opens, the app asks whether it may check for updates. Until you say yes, it doesn't connect to the internet at all. If you allow it, each time it opens it asks GitHub (where NeatNote is published) whether a newer version exists. That request asks for public release information only and contains nothing about you or your notes — though, as with any web request, GitHub can see your IP address. You can change your answer any time in <em>Settings &rarr; Updates</em>, or press <em>Check for updates</em> yourself instead. If you choose to install an update on Windows, the installer is downloaded from GitHub too. The app makes no other connections. Spell check uses dictionaries that ship with the app (or with your operating system on macOS), so nothing is downloaded. Links in your notes open in your own web browser, only when you choose to open them.</li>
+            <li><strong style="color:var(--cream)">Your notes stay on your computer.</strong> Notes, pictures and PDFs are ordinary files in a folder you choose. They are never sent to us. If you keep that folder in iCloud Drive, Dropbox, OneDrive or Google Drive, that service's own privacy policy covers the copies it keeps.</li>
+            <li><strong style="color:var(--cream)">No account needed to use it.</strong> The free version never asks you to sign up or sign in.</li>
+            <li><strong style="color:var(--cream)">No telemetry or analytics.</strong> The app does not track how you use it, and it does not send usage data, crash reports, or anything about your notes back to us.</li>
+            <li><strong style="color:var(--cream)">Only these connections:</strong>
+                <ul>
+                    <li><em>Update check, only if you allow it.</em> The first time it opens, the app asks whether it may check for updates. If you say yes, each time it opens it asks our server (api.theneatnote.com) for the latest version number. On Windows, an update you choose to install is downloaded from GitHub, where NeatNote is published. You can change your answer any time in <em>Settings &rarr; Updates</em>.</li>
+                    <li><em>Activating Premium.</em> When you click Activate&hellip;, the app sends our server your computer's name (as your operating system reports it) and a one-way hashed ID of the computer, so a license only works on that computer. Deactivating sends that license back to free the slot.</li>
+                </ul>
+                The app makes no other connections. Spell check uses dictionaries that ship with the app (or with your operating system on macOS). Links in your notes open in your own web browser, only when you choose to open them.</li>
         </ul>
-        <p>NeatNote is open source, so you don't have to take our word for it — you can verify these claims by reading the code on <a href="https://github.com/Atravos/neatnote" rel="noopener">GitHub</a>.</p>
+
+        <h2>Your NeatNote account</h2>
+        <p>You only have an account if you sign in on theneatnote.com, which you need to buy Premium and activate it. For each account we store:</p>
+        <ul>
+            <li>your email address;</li>
+            <li>your Google or GitHub account ID, if you sign in with them, so we recognize you next time;</li>
+            <li>whether you have Premium, when you bought it, and Stripe's reference for the payment;</li>
+            <li>the computers you've activated: their names, hashed IDs, and when they were activated and last seen.</li>
+        </ul>
+        <p><strong style="color:var(--cream)">Signing in.</strong> With Google, Google tells us your email address and account ID. With GitHub, we read your account ID and your verified primary email address; GitHub's access is used for that one sign-in and not kept. With an email link, we send the link to your address from support@theneatnote.com.</p>
+        <p><strong style="color:var(--cream)">Cookie.</strong> Signing in sets one cookie on api.theneatnote.com that keeps you signed in for 30 days, or until you sign out. It's used for nothing else. We don't use any other cookies.</p>
+        <p><strong style="color:var(--cream)">IP addresses.</strong> We don't store them, except as a one-way hash for a short time to limit abuse of sign-in emails and activation requests. Cloudflare, which runs our server, may keep short-lived technical logs.</p>
+        <p>We use your email address to run your account and send sign-in links, and if you bought NeatNote we may occasionally tell you about a major update. We never sell or share your data.</p>
 
         <h2>Purchases</h2>
-        <p>Payments are processed by <a href="https://stripe.com" rel="noopener">Stripe</a>. We never see or store your card details. When you make a purchase, Stripe shares your email address and order details with us so we can deliver your download links and honor refunds. Stripe's handling of your payment information is governed by <a href="https://stripe.com/privacy" rel="noopener">Stripe's privacy policy</a>.</p>
+        <p>Payments are processed by <a href="https://stripe.com" rel="noopener">Stripe</a>. We never see or store your card details. When you buy Premium, Stripe shares your email address and order details with us so we can turn on Premium and honor refunds. Stripe's handling of your payment information is governed by <a href="https://stripe.com/privacy" rel="noopener">Stripe's privacy policy</a>.</p>
 
         <h2>This website</h2>
-        <p>This website is a static site. We do not run advertising trackers or marketing cookies. We use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a> to count visits. It doesn't use cookies, doesn't track you across other sites, and doesn't collect personal information. It only records things like which page was viewed, the site you came from, your browser and screen size, and your country. Fonts are served from this site itself, so no font provider is contacted when the page loads.</p>
+        <p>We do not run advertising trackers or marketing cookies. We use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a> to count visits. It doesn't use cookies, doesn't track you across other sites, and doesn't collect personal information. It only records things like which page was viewed, the site you came from, your browser and screen size, and your country. Fonts are served from this site itself, so no font provider is contacted when the page loads.</p>
+        <p>The download buttons ask api.theneatnote.com for the latest version, without cookies. The sign-in, activate and account pages talk to api.theneatnote.com with your sign-in cookie.</p>
+
+        <h2>Services we use</h2>
+        <ul>
+            <li><strong style="color:var(--cream)">Cloudflare</strong> runs our server and its database.</li>
+            <li><strong style="color:var(--cream)">Stripe</strong> processes payments.</li>
+            <li><strong style="color:var(--cream)">Resend</strong> sends sign-in emails.</li>
+            <li><strong style="color:var(--cream)">Google</strong> and <strong style="color:var(--cream)">GitHub</strong>, only if you choose them to sign in. GitHub also hosts the downloads.</li>
+            <li><strong style="color:var(--cream)">GoatCounter</strong> counts website visits.</li>
+        </ul>
 
         <h2>Email</h2>
         <p>If you email us at <a href="mailto:support@theneatnote.com">support@theneatnote.com</a>, we use your email address only to respond to you. We don't add you to mailing lists or share your address with anyone.</p>
 
-        <h2>Data requests</h2>
-        <p>Because the app stores nothing with us, the only data we may hold about you is a purchase record (email address and order details). If you'd like it deleted or want a copy of it, email us and we'll take care of it.</p>
+        <h2>Your data</h2>
+        <p>You can see your account and computers on your <a href="account.html">account page</a>, and remove computers there. To get a copy of what we hold about you, or to delete your account, email us and we'll take care of it.</p>
 
         <h2>Changes to this policy</h2>
-        <p>If this policy changes, we'll update this page and the effective date above. Since the app doesn't collect data, we don't expect it to change much.</p>
+        <p>If this policy changes, we'll update this page and the date above.</p>
 
         <h2>Contact</h2>
         <p>Questions? Email <a href="mailto:support@theneatnote.com">support@theneatnote.com</a>.</p>
     </div>
 </main>
 
+<script>document.getElementById('vbarX').addEventListener('click',function(){document.documentElement.classList.add('nobar');try{localStorage.setItem('nn-bar','1.5.0')}catch(e){}});</script>
 <script data-goatcounter="https://neatnote.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
