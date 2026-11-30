@@ -90,7 +90,7 @@ input[type=email]:focus{outline:2px solid var(--link);outline-offset:1px}
             <li>Approve the computer in your browser. That's it.</li></ol>
     </section>
 
-    <section class="card" data-tab="PREMIUM" id="planCard" hidden>
+    <section class="card" data-tab="YOUR PLAN" id="planCard" hidden>
         <div class="status"><span class="badge" id="badge">Free</span><p id="planText"></p></div>
         <div class="actions" id="buyBox" hidden><button class="btn primary" type="button" id="premium">Get Premium · $9.99</button></div>
         <p class="small" id="otherEmail" hidden style="margin-top:14px">Bought NeatNote with a different email? Sign out and sign in with that one, or email <a class="ln" href="mailto:support@theneatnote.com">support@theneatnote.com</a>.</p>
@@ -135,7 +135,7 @@ input[type=email]:focus{outline:2px solid var(--link);outline-offset:1px}
             $('pcCard').hidden=false; $('pcCount').textContent=list.length+' of '+(d.max||5); $('pcEmpty').hidden=list.length>0;
             list.forEach(function(pc){
                 var li=document.createElement('li'), left=document.createElement('span'), nm=document.createElement('span'), dt=document.createElement('span'), act=document.createElement('span');
-                nm.className='nm'; nm.textContent=pc.name; dt.className='dt'; dt.textContent='Approved '+fmt(pc.approved_at)+(pc.last_seen?' · last checked in '+fmt(pc.last_seen):'');
+                nm.className='nm'; nm.textContent=pc.name; dt.className='dt'; dt.textContent='Approved '+fmt(pc.approved_at)+(pc.last_seen?' · last seen '+fmt(pc.last_seen):'');
                 left.appendChild(nm); left.appendChild(dt);
                 function idle(){ act.textContent=''; var r=document.createElement('button'); r.type='button'; r.className='rm'; r.textContent='Remove'; r.addEventListener('click', ask); act.appendChild(r); }
                 function ask(){ act.textContent=''; act.className='cf'; var y=document.createElement('button'), n=document.createElement('button');
