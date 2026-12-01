@@ -184,6 +184,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 34px;font-size:13px;color
 @media (min-width:3000px){body{zoom:1.95}}
 @media (min-width:3600px){body{zoom:2.3}}
 @media (max-width:350px){.vbar{font-size:10px}.vbar-in{gap:4px;padding:4px 6px}}
+/* Phones: header buttons keep their size; tighter spacing, and below 350px Sign in drops its icon so everything fits */
+.nav-in>.theme-btn,.nav-in>.signin,.nav-in>.menu-btn{flex:none}
+@media (max-width:420px){.nav-in{gap:12px}}
+@media (max-width:350px){.nav-in{gap:8px}.nav-in>.signin{padding:6px 10px}.nav-in>.signin svg{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .nav-links a.cur{color:var(--ink);font-weight:700}
