@@ -7,3 +7,5 @@
 @font-face{font-family:'JetBrains Mono';font-weight:400;font-style:normal;font-display:swap;src:url(jetbrains-mono-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-weight:700;font-style:normal;font-display:swap;src:url(jetbrains-mono-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Caveat';font-weight:700;font-style:normal;font-display:swap;src:url(caveat-latin-700-normal.woff2) format('woff2')}
+/* Google Sans Medium: only for the Continue with Google / GitHub buttons, as Google's sign-in branding asks */
+@font-face{font-family:'Google Sans';font-weight:500;font-style:normal;font-display:swap;src:url(google-sans-latin-500-normal.woff2) format('woff2')}
