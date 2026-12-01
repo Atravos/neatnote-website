@@ -43,6 +43,7 @@ html[data-theme=dark] .btn.oauth{background:#131314;border-color:#8e918f;color:#
 input[type=email]{width:100%;padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px var(--sans)}
 input[type=email]:focus{outline:2px solid var(--link);outline-offset:1px}
 .msg{font-size:13px;margin-top:10px;color:var(--bad)}
+.ts{display:flex;justify-content:center}.ts:empty{display:none}
 .note-box{padding:12px 14px;border-left:3px solid var(--amber);background:var(--bg);border-radius:0 8px 8px 0;font-size:13.5px;color:var(--soft)}.note-box b{color:var(--ink)}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
@@ -100,6 +101,7 @@ html[data-theme=dark] .tipnote::before{background:rgba(255,255,255,.25)}
             <label for="email" class="small" style="display:block">Email</label>
             <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
             <button class="btn primary" type="submit" id="sendBtn"><svg viewBox="0 0 24 24" aria-hidden="true" class="st"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>Send sign-in link</button>
+            <div class="ts" id="ts"></div>
             <p class="msg" id="emailMsg" role="alert" hidden></p>
         </form>
         <div id="sent" hidden>
@@ -132,16 +134,51 @@ html[data-theme=dark] .tipnote::before{background:rgba(255,255,255,.25)}
     function offline(el){ el.textContent="Can't reach NeatNote's server right now. Please try again in a minute."; el.hidden=false; }
 
     // Sign in with Google, GitHub or an email link, then come back to `next`
+    // Cloudflare Turnstile: checks that a person, not a script, is asking for a sign-in
+    // email. Loaded only once the email field is used; usually needs no clicks.
+    var TS_SITEKEY='0x4AAAAAAGawoigXklNdBNIU', tsLoad=null, tsId=null, tsDone=null;
+    function loadTurnstile(){
+        if(!tsLoad) tsLoad=new Promise(function(res){
+            var s=document.createElement('script');
+            s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            s.onload=function(){ res(!!window.turnstile); }; s.onerror=function(){ res(false); };
+            document.head.appendChild(s);
+        });
+        return tsLoad;
+    }
+    function finishTurnstile(token){ var f=tsDone; tsDone=null; if(f) f(token||''); }
+    // Resolves with a token, or '' if the check couldn't run (the server then says so).
+    function personToken(){
+        return loadTurnstile().then(function(ok){ return new Promise(function(res){
+            if(!ok){ res(''); return; }
+            tsDone=res;
+            try{
+                if(tsId===null){
+                    tsId=window.turnstile.render('#ts',{ sitekey:TS_SITEKEY, action:'email-sign-in',
+                        appearance:'interaction-only', execution:'execute',
+                        theme: document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light',
+                        callback: finishTurnstile,
+                        'error-callback': function(){ finishTurnstile(''); return true; },
+                        'timeout-callback': function(){ finishTurnstile(''); } });
+                } else window.turnstile.reset(tsId);
+                window.turnstile.execute(tsId);
+            }catch(e){ finishTurnstile(''); }
+        }); });
+    }
+
     function wireSignin(nextAbs){
         $('google').href=API+'/auth/google?next='+encodeURIComponent(nextAbs);
         $('github').href=API+'/auth/github?next='+encodeURIComponent(nextAbs);
         var form=$('emailForm'), msg=$('emailMsg'), btn=$('sendBtn');
+        $('email').addEventListener('focus', loadTurnstile, {once:true});
         form.addEventListener('submit', function(e){
             e.preventDefault(); msg.hidden=true;
             var email=$('email').value.trim();
             if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.textContent='Enter a valid email address.'; msg.hidden=false; return; }
             btn.disabled=true;
-            api('/auth/email',{body:{email:email,next:nextAbs}}).then(function(d){
+            personToken().then(function(token){
+                return api('/auth/email',{body:{email:email,next:nextAbs,turnstile:token}});
+            }).then(function(d){
                 btn.disabled=false;
                 if(d._ok){ $('sentTo').textContent=email; form.hidden=true; $('sent').hidden=false; }
                 else { msg.textContent=d.message||'Something went wrong. Please try again.'; msg.hidden=false; }
