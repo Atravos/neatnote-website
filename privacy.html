@@ -9,7 +9,7 @@
     <link rel="icon" href="/Images/icon-192.png?v=2" type="image/png" sizes="192x192">
     <link rel="icon" href="Images/icon.svg?v=2" type="image/svg+xml">
     <link rel="stylesheet" href="fonts/fonts.css">
-    <script>try{if(localStorage.getItem('nn-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('nn-bar')==='1.5.0')document.documentElement.classList.add('nobar')}catch(e){}</script>
+    <script>try{if(localStorage.getItem('nn-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('nn-bar')==='1.6.0')document.documentElement.classList.add('nobar')}catch(e){}</script>
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -68,7 +68,7 @@
     </style>
 </head>
 <body>
-<div class="vbar"><div class="vbar-in"><span class="vbar-txt">NeatNote 1.5: free for up to 5 notes.</span><a href="changelog.html#v1.5.0">See what's new &rarr;</a><button class="vbar-x" id="vbarX" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+<div class="vbar"><div class="vbar-in"><span class="vbar-txt">NeatNote 1.6: alignment and spacing.</span><a href="changelog.html#v1.6.0">See what's new &rarr;</a><button class="vbar-x" id="vbarX" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 
 <nav class="top-nav">
     <a href="/" class="logo"><img src="Images/icon-192.png?v=2" alt="" width="28" height="28">NeatNote</a>
@@ -79,7 +79,7 @@
     <div class="doc-card">
 
         <h1>Privacy Policy</h1>
-        <p class="effective">Effective December 1, 2026</p>
+        <p class="effective">Effective December 2, 2026</p>
 
         <div class="tldr">
             <strong>The short version</strong>
@@ -95,6 +95,7 @@
                 <ul>
                     <li><em>Update check, only if you allow it.</em> The first time it opens, the app asks whether it may check for updates. If you say yes, each time it opens it asks our server (api.theneatnote.com) for the latest version number. An update you choose to install is downloaded from GitHub, where NeatNote is published. You can change your answer any time in <em>Settings &rarr; Updates</em>.</li>
                     <li><em>Activating Premium.</em> When you click Activate&hellip;, the app sends our server your computer's name (as your operating system reports it) and a one-way hashed ID of the computer, so a license only works on that computer. Deactivating sends that license back to free the slot.</li>
+                    <li><em>Premium license check.</em> On a computer where Premium is activated, the app asks our server about once a day, when it's online, whether that computer is still on your account. It sends the license, which holds your account ID, your email address and the computer's hashed ID, and nothing else. If you removed the computer from your account, or your purchase was refunded, Premium turns off on that computer; your notes stay where they are. If the computer is offline, nothing changes.</li>
                 </ul>
                 The app makes no other connections. Spell check uses dictionaries that ship with the app (or with your operating system on macOS). Links in your notes open in your own web browser, only when you choose to open them.</li>
         </ul>
@@ -105,7 +106,7 @@
             <li>your email address;</li>
             <li>your Google or GitHub account ID, if you sign in with them, so we recognize you next time;</li>
             <li>whether you have Premium, when you bought it, and Stripe's reference for the payment;</li>
-            <li>the computers you've activated: their names, hashed IDs, and when they were activated and last seen.</li>
+            <li>the computers you've activated: their names, hashed IDs, and when they were activated and when the app last checked in.</li>
         </ul>
         <p><strong style="color:var(--cream)">Signing in.</strong> With Google, Google tells us your email address and account ID. With GitHub, we read your account ID and your verified primary email address; GitHub's access is used for that one sign-in and not kept. With an email link, we send the link to your address from support@theneatnote.com.</p>
         <p><strong style="color:var(--cream)">Cookie.</strong> Signing in sets one cookie on api.theneatnote.com that keeps you signed in for 30 days, or until you sign out. It's used for nothing else. We don't use any other cookies.</p>
@@ -142,7 +143,7 @@
     </div>
 </main>
 
-<script>document.getElementById('vbarX').addEventListener('click',function(){document.documentElement.classList.add('nobar');try{localStorage.setItem('nn-bar','1.5.0')}catch(e){}});</script>
+<script>document.getElementById('vbarX').addEventListener('click',function(){document.documentElement.classList.add('nobar');try{localStorage.setItem('nn-bar','1.6.0')}catch(e){}});</script>
 <script data-goatcounter="https://neatnote.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
